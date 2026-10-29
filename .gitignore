@@ -24,6 +24,11 @@
 .DS_Store
 *.pem
 
+# Local archives, original artwork and review artifacts
+/_local/
+/scripts/review/node_modules/
+__pycache__/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

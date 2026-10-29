@@ -8,7 +8,8 @@ Site institucional da Vorion Code. Next.js (App Router) + TypeScript + Tailwind 
 npm install
 cp .env.example .env.local   # opcional em desenvolvimento
 npm run dev                  # http://localhost:3000
-npm run build && npm start   # produção local
+npm run build                # gera a exportação estática em out/
+python -m http.server 4173 --directory out  # prévia em http://localhost:4173
 ```
 
 Para testar a versão leve da cena (a mesma dos celulares): `http://localhost:3000/?quality=low`.
@@ -40,6 +41,22 @@ Em produção essas variáveis vêm de **Settings → Secrets and variables → 
 O campo escondido `_gotcha` é o honeypot anti-spam reconhecido pelo Formspree.
 
 ## Estrutura
+
+O projeto e seu repositório Git ficam diretamente na raiz `vorion/`.
+Execute os comandos npm nessa pasta.
+
+Os materiais locais ficam em `_local/`, que não é versionada:
+
+- `brand/VorionCode/`: originais da identidade visual usados por `scripts/prepare-brand.py`.
+- `archive/`: cópia antiga do site, ZIPs e Git anterior da raiz.
+- `review-tools/` e `review-results/`: ferramentas e resultados de revisão local.
+- `organization/`: registro da reorganização e das movimentações.
+
+Esses materiais são preservados nesta máquina e não acompanham um clone do GitHub.
+O build usa os arquivos já preparados em `public/` e `src/app/fonts/`.
+
+Scripts de manutenção ficam em `scripts/` e documentação técnica em `docs/`.
+Consulte o [mapa da arquitetura](docs/architecture.md) e o [guia de manutenção](docs/maintenance.md).
 
 ```
 src/
@@ -86,14 +103,16 @@ os quatro WebP em `public/brand`, pois o workflow usa esses arquivos já prepara
 - Depois que o DNS propagar, marque **Enforce HTTPS** em Settings → Pages.
 - Imagem de compartilhamento: `public/og.png` (1200×630).
 
-## Não medido ainda
+## Qualidade e manutenção
 
-As metas de Lighthouse (90+ de performance, 95+ de acessibilidade e SEO) não foram medidas. O ambiente de desenvolvimento usa renderização WebGL por software, o que distorce o resultado. Rode o Lighthouse do Chrome numa máquina real, em modo mobile, depois do deploy.
+As medições locais de 29/10/2026 registraram Lighthouse de desempenho **88 mobile / 99 desktop** e acessibilidade **100/100**. São resultados históricos de uma revisão anterior ao último ajuste de PostCSS, não uma medição atual do domínio publicado. SEO não foi medido nessa rodada.
+
+As verificações reutilizáveis estão em `scripts/review/`, com dependências próprias. O [guia de manutenção](docs/maintenance.md) explica instalação, execução e limites. Relatórios e capturas ficam em `_local/review-results/`, fora do Git.
 
 
 ## Identidade visual
 
-A marca oficial fornecida na pasta `../VorionCode` está integrada ao cabeçalho,
+A marca oficial fornecida na pasta `_local/brand/VorionCode` está integrada ao cabeçalho,
 rodapé, favicon e imagem de compartilhamento. Os PNGs em `public/brand` são
 cópias reduzidas com transparência; os originais foram preservados.
 
@@ -102,5 +121,5 @@ cópias reduzidas com transparência; os originais foram preservados.
 - Cores e famílias tipográficas: `src/app/globals.css`.
 - Componente da marca: `src/components/brand/Logo.tsx`.
 - Cabeçalho e rodapé usam cópias WebP da marca, dimensionadas para até 3× a largura exibida; os PNGs continuam disponíveis para preparar os demais materiais.
-- `prepare-brand.py` prepara novamente os arquivos web a partir dos originais
+- `scripts/prepare-brand.py` prepara novamente os arquivos web a partir dos originais
   (requer Python com Pillow).

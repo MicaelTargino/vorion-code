@@ -36,7 +36,7 @@ O site é estático (GitHub Pages), então não há backend próprio. O formulá
 - **com `NEXT_PUBLIC_FORM_ENDPOINT` definido** (ex.: um formulário do [Formspree](https://formspree.io) ou do [Web3Forms](https://web3forms.com)), envia a mensagem para esse serviço, que repassa por e-mail;
 - **sem ele**, abre o app de e-mail do visitante com assunto e corpo prontos para `NEXT_PUBLIC_CONTACT_EMAIL`, e avisa que é só conferir e enviar.
 
-Em produção essas variáveis vêm de **Settings → Secrets and variables → Actions → Variables** do repositório (`CONTACT_EMAIL` e `FORM_ENDPOINT`). O endpoint de formulário é público por natureza; não coloque chaves secretas aqui.
+Em produção, `FORM_ENDPOINT` pode ser configurado em **Settings → Secrets and variables → Actions → Variables** do repositório. O e-mail de contato padrão é `vorioncode@gmail.com`. O endpoint de formulário é público por natureza; não coloque chaves secretas aqui.
 
 O campo escondido `_gotcha` é o honeypot anti-spam reconhecido pelo Formspree.
 

@@ -29,8 +29,6 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://vorioncode.com
-          # Settings → Secrets and variables → Actions → Variables
-          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v3
         with:

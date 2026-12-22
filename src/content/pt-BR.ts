@@ -232,9 +232,9 @@ export const ptBR = {
         ],
       },
       {
-        // PLACEHOLDER: falta a foto (public/team/pedro.jpg) e a área de atuação do Pedro.
         name: "Pedro Ribeiro",
         role: "Sócio-fundador",
+        photo: "/team/pedro.jpg",
         initials: "PR",
         links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/pedro-ribeiro-836786269/" }],
       },

@@ -36,7 +36,12 @@ export function FinalCta() {
           <ButtonLink href="#formulario" onClick={focusForm}>
             {cta.primaryCta}
           </ButtonLink>
-          <ButtonLink href={`mailto:${siteConfig.email}`} variant="secondary">
+          <ButtonLink
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteConfig.email)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
+          >
             {cta.secondaryCta}
           </ButtonLink>
         </div>
